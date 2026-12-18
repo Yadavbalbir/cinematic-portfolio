@@ -49,6 +49,8 @@ user's details (the example belongs to the template's author). Field notes:
 - Projects without an `image` get a gold film-poster card with their number, which looks intentional.
 
 Then:
+- Delete the template author's media from the new folder's `public/` (`hero.mp4`, `hero-poster.jpg`,
+  `hero.jpg`, `photo.jpg`), and clear those `media` fields, before adding the user's own.
 - Put the photo in `public/photo.jpg` (convert to JPG if needed, max 1600 px on the long side).
 - Put the resume in `public/resume.pdf`.
 - If they gave a wide AI stage portrait, save it as `public/hero.jpg` and also crop a 4:5 portrait of the
