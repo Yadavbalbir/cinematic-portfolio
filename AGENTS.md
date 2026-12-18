@@ -62,7 +62,9 @@ Then:
     (add `scale=-2:1080,` before `format` if it's bigger than 1080p). Keep it under about 5 MB.
   - Poster: `ffmpeg -i public/hero.mp4 -frames:v 1 -q:v 3 public/hero-poster.jpg`
   - It fills the hero, centred on the right part of the frame, behind a dark fade on the left.
-  - Don't remove or hide watermarks from AI tools.
+  - If the clip has a visible AI-tool watermark, tell the user to turn it off in the tool's own setting (Gemini
+    and Flow have a Media Watermark setting) and export again, at 1080p if offered. A sharper source is also
+    the only real fix for a blurry hero: the site shows the video full-screen.
 - In `public/favicon.svg`, change the letter `B` to the user's first initial.
 - Don't change the components unless the user asks for a design change. Colours and fonts are at the
   top of `src/styles.css`.

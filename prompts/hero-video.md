@@ -28,6 +28,8 @@ Warm gold tones, shallow depth of field, 35mm film look, subtle grain. Smooth, s
 ```
 
 Tips:
+- Export at the highest resolution offered (1080p or more). The video fills the whole screen, so a 720p clip looks soft.
+- In Gemini or Flow, turn off the visible watermark in settings (Media Watermark) before you generate or download.
 - Generate 2 or 3 takes and keep the one where the face looks most like you.
 - The site plays the clip once and holds the last frame, so end on a good pose (looking at the camera, smiling).
 - Send the file to Claude: "Add this as my hero video". It trims any black bars, compresses it, puts it in `public/hero.mp4` and rebuilds.
