@@ -17,7 +17,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--gold-2); color: #000; }
 html.lenis, html.lenis body { height: auto; }
