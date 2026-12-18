@@ -19,7 +19,8 @@ export function Hero({ ready }: { ready: boolean }) {
   const { scrollY } = useScroll();
   const lift = useTransform(scrollY, [0, 700], [0, -120]);
   const fadeOut = useTransform(scrollY, [0, 520], [1, 0]);
-  const zoom = useTransform(scrollY, [0, 800], [1, 1.12]);
+  // Footage is never zoomed past its own pixels; only the code-made spotlight drifts closer.
+  const zoom = useTransform(scrollY, [0, 800], [1, P.media.heroVideo || P.media.heroImage ? 1 : 1.12]);
   const initial = P.name.trim().charAt(0).toUpperCase();
   return <section className="hero" id="top">
     <motion.div className="hero-media" style={{ scale: zoom }}>
