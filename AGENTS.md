@@ -28,7 +28,7 @@ nothing for: an empty `projects`, `skills` or `experience` list hides that secti
 ## 2. Copy the template
 
 Copy `TOOL/template` to a new folder in the user's current directory, named `<first-name>-portfolio`
-(lowercase). Don't copy `node_modules` or `dist` if they exist.
+(lowercase). Don't copy `node_modules`, `dist`, `.vercel` or `.env*` files if they exist.
 
 ## 3. Fill in the content
 
