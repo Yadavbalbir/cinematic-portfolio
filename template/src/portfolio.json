@@ -1,0 +1,177 @@
+{
+  "name": "Balbir Yadav",
+  "brand": "BALBIR.",
+  "headline": [
+    "I BUILD",
+    "WITH",
+    "AI"
+  ],
+  "roles": [
+    "Software Engineer",
+    "AI & Tech Creator",
+    "Product Builder"
+  ],
+  "intro": "I build products with AI and teach what I build. From comment-to-DM automation to tools that turn any YouTube video into notes.",
+  "tagline": [
+    "SHIP IT.",
+    "THEN TEACH IT."
+  ],
+  "signature": "Balbir",
+  "media": {
+    "heroVideo": "",
+    "photo": "",
+    "resume": ""
+  },
+  "about": {
+    "title": "Engineer by trade. Teacher by habit.",
+    "paragraphs": [
+      "I write software, and I make short videos that explain how real systems work, from load balancers to AI agents.",
+      "Most of what I build starts as a problem I hit myself, gets solved with code, and then becomes a free tool or guide for everyone else."
+    ],
+    "facts": [
+      {
+        "label": "Now building",
+        "value": "Replyflow"
+      },
+      {
+        "label": "Teaching",
+        "value": "System design and AI on YouTube and Instagram"
+      },
+      {
+        "label": "Open source",
+        "value": "Claude Code skills and free guides"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Replyflow",
+      "tag": "SaaS",
+      "year": "2026",
+      "description": "Turns Instagram comments into DMs. Someone comments a keyword and gets the link in their inbox; Claude drafts replies to the rest.",
+      "stack": [
+        "Next.js",
+        "Postgres",
+        "Claude API"
+      ],
+      "link": "https://replyflow.click",
+      "image": ""
+    },
+    {
+      "title": "YouTube Notes Skill",
+      "tag": "Claude Code skill",
+      "year": "2026",
+      "description": "Send any YouTube link and get handwritten-style notes with diagrams, clickable timestamps and flashcards as a PDF.",
+      "stack": [
+        "Python",
+        "Claude Code",
+        "yt-dlp"
+      ],
+      "link": "https://github.com/Yadavbalbir/youtube-notes-skill",
+      "image": ""
+    },
+    {
+      "title": "Decoding System Design",
+      "tag": "Video series",
+      "year": "2026",
+      "description": "Short, visual explainers of how real systems work: caching, load balancers, queues, sharding and more.",
+      "stack": [
+        "System design",
+        "Motion graphics"
+      ],
+      "link": "https://www.youtube.com/@sudoengineer",
+      "image": ""
+    },
+    {
+      "title": "SudoEngineer Resources",
+      "tag": "Open source",
+      "year": "2026",
+      "description": "Free guides and prompts behind every video, from 3D portfolios to RAG, all in one public repo.",
+      "stack": [
+        "Markdown",
+        "PDF guides"
+      ],
+      "link": "https://github.com/Yadavbalbir/sudoengineer-resources",
+      "image": ""
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "TypeScript",
+        "Python"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "Framer Motion"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "Postgres"
+      ]
+    },
+    {
+      "group": "AI",
+      "items": [
+        "Claude Code",
+        "Claude API",
+        "RAG"
+      ]
+    },
+    {
+      "group": "Craft",
+      "items": [
+        "System design",
+        "Video explainers"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "period": "2026",
+      "role": "Founder",
+      "place": "SudoEngineer Technologies",
+      "points": [
+        "Building Replyflow, a comment-to-DM automation tool for creators."
+      ]
+    },
+    {
+      "period": "Now",
+      "role": "Creator",
+      "place": "@sudoengineer on YouTube",
+      "points": [
+        "Visual explainers on system design, AI and developer tools."
+      ]
+    }
+  ],
+  "contact": {
+    "heading": [
+      "LET'S MAKE",
+      "THE NEXT SCENE"
+    ],
+    "text": "Have a project, a role or an idea? My inbox is open.",
+    "email": "",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@sudoengineer"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/sudoengineer.ai"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Yadavbalbir"
+      }
+    ]
+  }
+}
