@@ -29,5 +29,6 @@ Warm gold tones, shallow depth of field, 35mm film look, subtle grain. Smooth, s
 
 Tips:
 - Generate 2 or 3 takes and keep the one where the face looks most like you.
-- A clip that starts and ends on a similar frame loops more smoothly.
-- Send the file to Claude: "Add this as my hero video". It compresses it, puts it in `public/hero.mp4` and rebuilds.
+- The site plays the clip once and holds the last frame, so end on a good pose (looking at the camera, smiling).
+- Send the file to Claude: "Add this as my hero video". It trims any black bars, compresses it, puts it in `public/hero.mp4` and rebuilds.
+- The still from step 1 is useful too: send it as your hero image (shown if the video can't play) and About photo.

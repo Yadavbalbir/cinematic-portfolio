@@ -2,6 +2,16 @@ import { useEffect, useRef } from "react";
 
 /** The no-video stage: a flickering spotlight cone, a pool of light on the floor, and dust drifting in the beam. */
 export function Spotlight({ children }: { children?: React.ReactNode }) {
+  return <div className="spotlight" aria-hidden>
+    <div className="beam" /><div className="lamp" /><div className="pool" />
+    {children}
+    <Dust />
+  </div>;
+}
+
+/** Dust drifting up through a light beam. x / xNarrow: where the beam is, as a fraction of the width
+ * (by default where the code-made spotlight is). */
+export function Dust({ x, xNarrow = 0.5 }: { x?: number; xNarrow?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current!, g = c.getContext("2d")!;
@@ -14,7 +24,7 @@ export function Spotlight({ children }: { children?: React.ReactNode }) {
     const draw = (t: number) => {
       g.clearRect(0, 0, w, h);
       const narrow = w < 860;
-      const beamX = narrow ? w / 2 : w - w * 0.14 - Math.min(w, h) * 0.35;
+      const beamX = narrow ? w * xNarrow : x !== undefined ? w * x : w - w * 0.14 - Math.min(w, h) * 0.35;
       for (const d of dust) {
         d.y -= d.v; if (d.y < -0.02) d.y = 1.02;
         const y = d.y * h, spread = (y / h) * Math.min(w, h) * 0.32 + 10;
@@ -27,10 +37,6 @@ export function Spotlight({ children }: { children?: React.ReactNode }) {
     };
     raf = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
-  }, []);
-  return <div className="spotlight" aria-hidden>
-    <div className="beam" /><div className="lamp" /><div className="pool" />
-    {children}
-    <canvas ref={ref} />
-  </div>;
+  }, [x, xNarrow]);
+  return <canvas className="dust" ref={ref} aria-hidden />;
 }

@@ -18,8 +18,11 @@
   ],
   "signature": "Balbir",
   "media": {
-    "heroVideo": "",
-    "photo": "",
+    "heroVideo": "/hero.mp4",
+    "heroPoster": "/hero-poster.jpg",
+    "heroVideoLoop": false,
+    "heroImage": "/hero.jpg",
+    "photo": "/photo.jpg",
     "resume": ""
   },
   "about": {

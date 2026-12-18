@@ -39,15 +39,28 @@ user's details (the example belongs to the template's author). Field notes:
 - `headline`: 2 or 3 short lines; the first is silver, the others gold.
 - `tagline`: two short lines shown next to the signature (bottom right of the hero).
 - `signature`: first name, shown in script.
-- `media.photo`, `media.heroVideo`, `media.resume`: paths under `public/`, like `/photo.jpg`. Leave `""` if none.
+- `media`: paths under `public/`, like `/photo.jpg`. Leave `""` (or remove the optional ones) if none.
+  - `heroVideo`: the walk-in clip. It starts when the letterbox opens, plays once and holds its last frame.
+    Set `heroVideoLoop: true` only if the clip loops seamlessly.
+  - `heroPoster`: the clip's first frame, shown while it loads.
+  - `heroImage`: a wide 16:9 still for the hero (for example the AI stage portrait), used when there is no video.
+  - `photo`: a portrait for the About section. `resume`: a PDF.
+  - With no video and no hero image, the hero draws a spotlight in code (with the photo in it, or their initial).
 - Projects without an `image` get a gold film-poster card with their number, which looks intentional.
 
 Then:
 - Put the photo in `public/photo.jpg` (convert to JPG if needed, max 1600 px on the long side).
 - Put the resume in `public/resume.pdf`.
-- If they gave a video, compress it into `public/hero.mp4` (needs ffmpeg; if it's missing, copy the file as is):
-  `ffmpeg -i <video> -an -vf "scale=-2:1080,fps=30" -c:v libx264 -crf 26 -preset slow -movflags +faststart public/hero.mp4`
-  Keep it under about 5 MB. The video sits on the right of the hero, behind a dark fade on the left.
+- If they gave a wide AI stage portrait, save it as `public/hero.jpg` and also crop a 4:5 portrait of the
+  person from it for `public/photo.jpg` if they have no other photo.
+- If they gave a video (needs ffmpeg; if it's missing, copy the file as is and skip the poster):
+  - Check for black bars baked into the clip: `ffmpeg -i <video> -vf cropdetect -f null - 2>&1 | grep crop=`.
+    If there are bars, add `crop=<full width>:<height without bars>:0:<top bar>` to the filter below.
+  - `ffmpeg -i <video> -an -vf "format=yuv420p" -c:v libx264 -crf 22 -preset slow -movflags +faststart public/hero.mp4`
+    (add `scale=-2:1080,` before `format` if it's bigger than 1080p). Keep it under about 5 MB.
+  - Poster: `ffmpeg -i public/hero.mp4 -frames:v 1 -q:v 3 public/hero-poster.jpg`
+  - It fills the hero, centred on the right part of the frame, behind a dark fade on the left.
+  - Don't remove or hide watermarks from AI tools.
 - In `public/favicon.svg`, change the letter `B` to the user's first initial.
 - Don't change the components unless the user asks for a design change. Colours and fonts are at the
   top of `src/styles.css`.

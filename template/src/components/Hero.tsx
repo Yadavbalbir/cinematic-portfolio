@@ -1,13 +1,21 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { P } from "../content";
-import { Spotlight } from "./Spotlight";
+import { Dust, Spotlight } from "./Spotlight";
 import { blurUp, stagger, EASE } from "./motion";
 
 const LINE_CLASS = ["silver", "gold", "gold"];
 
 export function Hero({ ready }: { ready: boolean }) {
   const [videoOk, setVideoOk] = useState(!!P.media.heroVideo);
+  const video = useRef<HTMLVideoElement>(null);
+  // Start the walk-in when the letterbox opens, so nobody misses it behind the title card.
+  useEffect(() => {
+    const v = video.current;
+    if (!ready || !v) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, [ready, videoOk]);
   const { scrollY } = useScroll();
   const lift = useTransform(scrollY, [0, 700], [0, -120]);
   const fadeOut = useTransform(scrollY, [0, 520], [1, 0]);
@@ -16,9 +24,15 @@ export function Hero({ ready }: { ready: boolean }) {
   return <section className="hero" id="top">
     <motion.div className="hero-media" style={{ scale: zoom }}>
       {videoOk
-        ? <video autoPlay muted loop playsInline preload="auto" poster={P.media.photo || undefined} onError={() => setVideoOk(false)}>
-            <source src={P.media.heroVideo} type="video/mp4" />
+        ? <video ref={video} muted playsInline preload="auto" loop={!!P.media.heroVideoLoop}
+            poster={P.media.heroPoster || P.media.heroImage || undefined} onError={() => setVideoOk(false)}>
+            <source src={P.media.heroVideo} type="video/mp4" onError={() => setVideoOk(false)} />
           </video>
+        : P.media.heroImage
+        ? <div className="stage">
+            <motion.img className="stage-img" src={P.media.heroImage} alt={P.name} initial={{ scale: 1.1, opacity: 0 }} animate={ready ? { scale: 1, opacity: 1 } : {}} transition={{ duration: 2.6, ease: EASE }} />
+            <Dust x={0.72} xNarrow={0.67} />
+          </div>
         : <Spotlight>
             {P.media.photo
               ? <motion.img src={P.media.photo} alt={P.name} initial={{ scale: 1.08, opacity: 0 }} animate={ready ? { scale: 1, opacity: 1 } : {}} transition={{ duration: 2.4, ease: EASE }} />

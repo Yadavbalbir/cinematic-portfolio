@@ -4,7 +4,7 @@ import data from "./portfolio.json";
 export interface Project { title: string; tag: string; year: string; description: string; stack: string[]; link: string; image: string }
 export interface Portfolio {
   name: string; brand: string; headline: string[]; roles: string[]; intro: string; tagline: string[]; signature: string;
-  media: { heroVideo: string; photo: string; resume: string };
+  media: { heroVideo: string; heroPoster?: string; heroVideoLoop?: boolean; heroImage: string; photo: string; resume: string };
   about: { title: string; paragraphs: string[]; facts: { label: string; value: string }[] };
   projects: Project[];
   skills: { group: string; items: string[] }[];
