@@ -1,8 +1,10 @@
 # Cinematic Portfolio
 
 A film-style personal portfolio you can build with one prompt in Claude Code: a black stage, a gold spotlight,
-a title-card intro that opens like a letterbox, smooth scrolling, project cards that stack like a deck,
-skills set like end credits, and a timeline that draws itself as you scroll.
+a title-card intro that opens like a letterbox, your AI walk-in video, a cursor that works like a torch,
+titles that rise letter by letter, a portrait that opens like a camera iris, a "now showing" ticker that
+reacts to your scroll speed, film-strip project cards that stack like a deck, skills that roll like end credits,
+a timeline drawn by a moving spark, and a contact headline your cursor lights up.
 
 **Live example:** [balbir-portfolio-theta.vercel.app](https://balbir-portfolio-theta.vercel.app)
 

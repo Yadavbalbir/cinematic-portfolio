@@ -2,6 +2,8 @@ import Lenis from "lenis";
 import { useEffect, useState } from "react";
 import { P } from "./content";
 import { About } from "./components/About";
+import { Ambient } from "./components/Ambient";
+import { Marquee } from "./components/Marquee";
 import { Contact } from "./components/Contact";
 import { Cursor } from "./components/Cursor";
 import { Experience } from "./components/Experience";
@@ -33,10 +35,12 @@ export default function App() {
   return <>
     <Intro name={P.name} onDone={() => setReady(true)} />
     <Cursor />
+    <Ambient />
     <Nav brand={P.brand} hide={[!P.projects.length && "#work", !P.skills.length && "#skills", !P.experience.length && "#journey"]} />
     <main>
       <Hero ready={ready} />
       <About />
+      {P.projects.length > 0 && <Marquee items={P.projects.map((p) => p.title)} />}
       {P.projects.length > 0 && <Projects />}
       {P.skills.length > 0 && <Skills />}
       {P.experience.length > 0 && <Experience />}
